@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+    <script type="module" src="../dist/js/main.js"></script>
+</head>
+<body>
+    <main>
+        <h1>Colour Memory Game</h1>
+        <div class="game">
+            <div class="menu">
+                <p>Choose Difficulty</p>
+
+                <div id="difficulty">
+                    <button data-level="8">Easy</button>
+                    <button data-level="12">Medium</button>
+                    <button data-level="16">Hard</button>
+                </div>
+
+                <p id="moves">Moves: 0</p>
+                <p id="pairs">Pairs: 0/0</p>
+
+                <button id="new-game">New Game</button>
+            </div>
+
+            <div id="cards" class="grid"></div>
+        </div>
+    </main>
+</body>
+</html>
