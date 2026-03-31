@@ -1,8 +1,9 @@
 import Card from './components/Card.js';
 import MemoryGame from './components/MemoryGame.js';
 import novoJogo from './utils/novoJogo.js';
+import { TCardImage } from './utils/novoJogo.js';
 
-const dadosImagens = [
+const dadosImagens: TCardImage[] = [
     { tipo: 'pri', img: '../src/assets/images/pri.png' },
     { tipo: 'lucas', img: '../src/assets/images/lucas.png' },
     { tipo: 'helder', img: '../src/assets/images/helder.png' },
@@ -16,7 +17,7 @@ const dadosImagens = [
 let cartasIniciais = novoJogo(8, dadosImagens);
 let meuJogo = new MemoryGame(cartasIniciais);
 
-const botoesDificuldade = document.querySelectorAll('#difficulty button');
+const botoesDificuldade = document.querySelectorAll('#dificuldade button');
 botoesDificuldade.forEach(botao => {
     botao.addEventListener('click', () => {
         const totalCartas = Number(botao.getAttribute('data-level'));
@@ -26,38 +27,42 @@ botoesDificuldade.forEach(botao => {
     });
 });
 
-const btnNewGame = document.getElementById('new-game')!;
+const btnNewGame = document.getElementById('novo-jogo')!;
 
-btnNewGame.onclick = () => {
-    meuJogo.resetGame();
+btnNewGame.addEventListener = () => {
+    meuJogo.resetarGame();
     render();
 }
 
 function render() {
     const tabuleiro = document.getElementById('cards')!;
-    const movimentos =  document.getElementById('moves')!;
-    const pairs =  document.getElementById('pairs')!;
+    const movimentos =  document.getElementById('movimentos')!;
+    const pares =  document.getElementById('pares')!;
     tabuleiro.innerHTML = '';
     movimentos.innerHTML = `Moves: ${meuJogo.getNumMovimentos()}`;
-    pairs.innerHTML = `Pairs: ${meuJogo.getPares()}`;
+    pares.innerHTML = `Pairs: ${meuJogo.getPares()}`;
 
     meuJogo.getCards().forEach(card => {
         const div = document.createElement('div');
         div.classList.add('imagem');
         
-        const imagemSrc = card.isVisivel() ? card.getUrlImagem() : '../src/assets/images/cinza-escuro.png';
+        const imagemSrc = card.obterImagemCard();
         
         div.innerHTML = `<img src="${imagemSrc}" class="imagem-div">`;
-        div.onclick = async () => {
-            meuJogo.selectCard(card);
+        div.addEventListener('click', () => {
+            meuJogo.selecionaCard(card);
             render(); 
             setTimeout(() => {
                 render();
             }, 2100); 
-        };
+        });
         tabuleiro.appendChild(div);
     });
 
+    
+
 }
+
+
 
 render();

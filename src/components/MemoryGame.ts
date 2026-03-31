@@ -2,18 +2,18 @@ import embaralhar from '../utils/embaralhar.js';
 import Card from './Card.js';
 
 export default class MemoryGame {
-    protected cards!: Card[];
-    private numMovimentos!: number;
-    private cardSelecionado!: Card|null;
-    private bloquearJogo!: boolean;
-    private pares!: number;
+    private cards!: Card[];
+    private numMovimentos = 0;
+    private cardSelecionado: Card | null = null;
+    private bloquearJogo = false;
+    private pares = 0;
 
     constructor(cards: Card[]) {
         this.cards = cards;
-        this.resetGame();
+        this.resetarGame();
     }
 
-    public resetGame(): void {
+    public resetarGame(): void {
         this.embaralharCards();
         this.numMovimentos = 0;
         this.cardSelecionado = null;
@@ -26,38 +26,29 @@ export default class MemoryGame {
         return this.cards;
     }
 
-    private cardsMatch(card1: Card, card2: Card): boolean {
+    private verificacaoCorrespondenciaCards(card1: Card, card2: Card): boolean {
         return card1.getTipo() === card2.getTipo();
     }
 
-    public async selectCard(card: Card): Promise<void> {
-        if(!card.isVisivel()) {
-            if (!this.bloquearJogo) {
-                if (this.cardSelecionado === null) {
-                    this.cardSelecionado = card;
-                    await card.virarCard();
-                } else {
-                    this.bloquearJogo = true;
-                    await card.virarCard();
-                    this.incrementaTotalNumMovimentos();
-                    if (!this.cardsMatch(this.cardSelecionado, card)) {
-                        await new Promise(resolve => setTimeout(resolve, 800));
-                        card.virarCardParaBaixo();
-                        this.cardSelecionado.virarCardParaBaixo();
-                    }
-                    else {
-                        this.pares ++;
-                    }
-                    this.cardSelecionado = null;
-                    this.bloquearJogo = false;
-                    if (this.pares === this.cards.length / 2) {
-                        setTimeout(() => {
-                            alert("Você ganhou!");
-                        }, 300);
-                    }
-                }
-            }
+    public async selecionaCard(card: Card): Promise<void> {
+        if (card.estaVisivel() || this.bloquearJogo) return
+
+        if (this.cardSelecionado === null) {
+            this.cardSelecionado = card;
+            card.virarCard();
+            return;
         }
+
+        this.bloqueiaJogo();
+        card.virarCard();
+        this.incrementaTotalNumMovimentos();
+
+        await this.compararCards(card);
+
+        this.cardSelecionado = null;
+        this.desbloqueiaJogo();
+
+        this.ganhouJogo(this.pares, this.cards.length);
     }
 
     public getNumMovimentos(): number {
@@ -66,6 +57,36 @@ export default class MemoryGame {
 
     public getPares(): number {
         return this.pares;
+    }
+
+    private ganhouJogo (pares: number, cards: number): void {
+        if (pares === cards / 2) {
+            setTimeout(() => {
+                alert("Você ganhou!");
+            }, 300);
+        }
+    }
+
+    private async compararCards(card: Card) : Promise<void> {
+        if (this.verificacaoCorrespondenciaCards(this.cardSelecionado!, card)) {
+            this.incrementarPares(1);
+            return;
+        }
+        await new Promise(resolve => setTimeout(resolve, 800));
+        card.virarCardParaBaixo();
+        this.cardSelecionado!.virarCardParaBaixo();
+    }
+
+    private incrementarPares(valor:number) : void {
+        this.pares += valor;
+    }
+
+    private bloqueiaJogo(): void {
+        this.bloquearJogo = true;
+    }
+
+    private desbloqueiaJogo(): void {
+        this.bloquearJogo = false;
     }
 
     private embaralharCards():void {

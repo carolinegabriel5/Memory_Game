@@ -1,4 +1,4 @@
-export default function embaralhar(array: any[]) {
+export default function embaralhar<T>(array: T[]): T[] {
     let indice: number = array.length;
     let valorTemporario: any;
     let indiceAleatorio: number;

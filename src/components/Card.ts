@@ -21,15 +21,23 @@ export default class Card {
         this.tipo = tipo;
     }
 
-    public virarCard(): void {
+    public async virarCard(): Promise<void> {
         this.visivel = !this.visivel;
     }
 
-    public isVisivel(): boolean {
+    public estaVisivel(): boolean {
         return this.visivel;
     }
 
     public virarCardParaBaixo(): void {
         this.visivel = false;
     }
+
+    public obterImagemCard(): string {
+        if (this.estaVisivel()) {
+            return this.urlImagem;
+        }
+        return '../src/assets/images/cinza-escuro.png';
+    }
+
 }
