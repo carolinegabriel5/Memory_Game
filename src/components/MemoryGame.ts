@@ -6,6 +6,7 @@ export default class MemoryGame {
     private numMovimentos!: number;
     private cardSelecionado!: Card|null;
     private bloquearJogo!: boolean;
+    private pares!: number;
 
     constructor(cards: Card[]) {
         this.cards = cards;
@@ -17,7 +18,8 @@ export default class MemoryGame {
         this.numMovimentos = 0;
         this.cardSelecionado = null;
         this.bloquearJogo = false;
-        this.virarCard();
+        this.pares = 0;
+        this.virarTodosCard();
     }
 
     public getCards(): Card[] {
@@ -39,12 +41,20 @@ export default class MemoryGame {
                     await card.virarCard();
                     this.incrementaTotalNumMovimentos();
                     if (!this.cardsMatch(this.cardSelecionado, card)) {
-                        await new Promise(resolve => setTimeout(resolve, 2000));
+                        await new Promise(resolve => setTimeout(resolve, 800));
                         card.virarCardParaBaixo();
                         this.cardSelecionado.virarCardParaBaixo();
                     }
+                    else {
+                        this.pares ++;
+                    }
                     this.cardSelecionado = null;
                     this.bloquearJogo = false;
+                    if (this.pares === this.cards.length / 2) {
+                        setTimeout(() => {
+                            alert("Você ganhou!");
+                        }, 300);
+                    }
                 }
             }
         }
@@ -52,6 +62,10 @@ export default class MemoryGame {
 
     public getNumMovimentos(): number {
         return this.numMovimentos;
+    }
+
+    public getPares(): number {
+        return this.pares;
     }
 
     private embaralharCards():void {
@@ -62,7 +76,7 @@ export default class MemoryGame {
         this.numMovimentos += 1;
     }
 
-    private virarCard(): void {
+    private virarTodosCard(): void {
         this.cards.forEach((card: Card) => {
             card.virarCardParaBaixo();
         })
