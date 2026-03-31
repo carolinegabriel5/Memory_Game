@@ -1,21 +1,27 @@
 export default class Card {
     private tipo: string;
+    private urlImagem: string;
     private visivel: boolean;
 
-    constructor(cardTipo: string) {
+    constructor(cardTipo: string, urlImagem: string) {
         this.tipo = cardTipo;
+        this.urlImagem = urlImagem;
         this.visivel = false;
     }
 
     public getTipo(): string {
         return this.tipo;
     }
-
-    public setTipo(tipo: string): void {
-        this.tipo = this.tipo;
+    
+    public getUrlImagem(): string {
+        return this.urlImagem;
     }
 
-    public async virarCard(): Promise<void> {
+    public setTipo(tipo: string): void {
+        this.tipo = tipo;
+    }
+
+    public virarCard(): void {
         this.visivel = !this.visivel;
     }
 
