@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Memory Game</title>
+    <script type="module" src="../dist/js/main.js"></script>
+    <link rel="stylesheet" href="../src/styles/style.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body>
+    <main class="p-8 bg-indigo-50 min-h-screen">
+        <h1 class="text-3xl font-bold mb-6 text-center">Colour Memory Game</h1>
+        <div class="flex justify-center items-center text-center">
+            <div class="menu w-1/2">
+                <p class="">Choose Difficulty</p>
+                <div id="dificuldade" class="m-6">
+                    <button data-level="8" class="p-2 border-2 rounded-[6px] bg-gray-50 hover:scale-105">Easy 4 pares</button>
+                    <button data-level="12" class="p-2 border-2 rounded-[6px] bg-gray-50 hover:scale-105">Medium 6 pares</button>
+                    <button data-level="16" class="p-2 border-2 rounded-[6px] bg-gray-50 hover:scale-105">Hard 8 pares</button>
+                </div>
+                <p id="movimentos">Moves: 0</p>
+                <p id="pares" class="m-2">Pairs: 0/0</p>
+
+                <button id="novo-jogo" class="p-2 border-2 rounded-[6px] bg-gray-50 hover:scale-105">New Game</button>
+            </div>
+            <div id="cards" class="bg-indigo-100 rounded-[6px] grid grid-cols-[repeat(4,100px)] gap-[10px] w-1/2 justify-center"></div>
+        </div>
+    </main>
+</body>
+</html>

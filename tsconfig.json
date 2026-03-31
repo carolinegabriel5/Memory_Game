@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2022",
+    "outDir": "./dist/js/",
+    "noEmitOnError": false,
+    "rootDir": "./src",
+    "experimentalDecorators": true,
+    "module": "ES6"
+  },
+  "include": [
+    "./src/**/*"
+  ]
+}
